@@ -31,3 +31,48 @@ class Leet_238{
         }
     }
 }
+
+
+// date : 8/12/2026
+
+class Solution {
+    public int[] productExceptSelf(int[] nums) {
+        int n = nums.length;
+        int[] prefix = new int[n];
+        int[] suffix = new int[n];
+
+        for(int i = 0 ; i < nums.length ; i++) {
+            if (i > 0) {
+                prefix[i] = nums[i] * prefix[i - 1];
+            }
+            else {
+                prefix[i] = nums[i];
+            }
+        }
+
+        for(int i = n - 1 ; i >= 0 ; i--) {
+            if (i < n - 1) {
+                suffix[i] = suffix[i + 1] * nums[i]; 
+            }
+            else {
+                suffix[i] = nums[i];
+            }
+        }
+
+        int[] final1 = new int[n];
+
+        for(int i = 0 ; i < n ; i++){
+            if (i > 0 && i < n - 1) {
+                final1[i] = prefix[i - 1] * suffix[i + 1];
+            }
+            else if (i == n - 1) {
+                final1[i] = prefix[i - 1] * 1;
+            }
+            else {
+                final1[i] = 1 * suffix[i + 1];
+            }
+        }
+
+        return final1;
+    }
+}
