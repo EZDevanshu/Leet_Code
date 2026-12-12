@@ -71,3 +71,30 @@ class Leet_443 {
         System.out.println(ans);
     }
 }
+
+// revised @ 12/12/26
+
+
+class Solution {
+    public int compress(char[] arr) {
+        int i = 0;
+        int j = 0;
+        while (j < arr.length) {
+            arr[i++] = arr[j++];
+            int count = 1;
+
+            while (j < arr.length && arr[j] == arr[j - 1]) {
+                count += 1;
+                j += 1;
+            }
+
+            if (count > 1) {
+                String str = String.valueOf(count);
+                for (int x = 0 ; x < str.length() ; x++) {
+                    arr[i++] = str.charAt(x);
+                }
+            } 
+        }
+        return i;
+    }
+}
