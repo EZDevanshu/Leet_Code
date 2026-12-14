@@ -65,21 +65,17 @@
 
 class Solution {
     public int search(int[] arr, int target) {
-        int s = 0 ;
+        int s = 0;
         int e = arr.length - 1;
 
-        if (arr[0] == target){
-            return 0;
-        }
         while(s <= e) {
             int mid = s + (e - s) / 2;
-
-            if (arr[mid] == target){
+            if (arr[mid] == target) {
                 return mid;
             }
             // left half sorted 
-            if (arr[mid] > arr[e]){
-                if (target >= arr[s] && target < arr[mid]){
+            else if (arr[s] <= arr[mid]) {
+                if (arr[s] <= target && target < arr[mid]) {
                     e = mid - 1;
                 }
                 else {
@@ -88,10 +84,10 @@ class Solution {
             }
             // right half sorted 
             else {
-                if (target > arr[mid] && target <= arr[e]){
+                if (arr[mid] < target && target <= arr[e]){
                     s = mid + 1;
                 }
-                else{
+                else {
                     e = mid - 1;
                 }
             }
